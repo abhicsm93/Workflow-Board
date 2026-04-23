@@ -1,0 +1,77 @@
+:root {
+  font-family:
+    "Aptos Display",
+    "Segoe UI Variable Display",
+    "Trebuchet MS",
+    sans-serif;
+  color: #18201d;
+  background: #f3eadc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --board-ink: #18201d;
+  --board-muted: #66746d;
+  --board-paper: rgba(255, 252, 245, 0.92);
+  --board-paper-strong: #fffaf0;
+  --board-line: rgba(35, 42, 38, 0.12);
+  --board-accent: #e65f2b;
+  --board-accent-deep: #923d22;
+  --board-green: #27745a;
+  --board-yellow: #e9b949;
+  --board-red: #c94b43;
+  --board-shadow: 0 22px 70px rgba(55, 42, 28, 0.18);
+  --board-radius: 22px;
+  --stage-width: clamp(280px, 24vw, 420px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--board-ink);
+  background:
+    radial-gradient(circle at 10% 12%, rgba(230, 95, 43, 0.2), transparent 28rem),
+    radial-gradient(circle at 88% 8%, rgba(39, 116, 90, 0.18), transparent 26rem),
+    linear-gradient(135deg, #f9f1e3 0%, #e9dcc7 45%, #f8f3e8 100%);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(24, 32, 29, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 32, 29, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 82%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

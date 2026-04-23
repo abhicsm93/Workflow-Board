@@ -1,50 +1,70 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: 1.0.0 -> 1.1.0
+- Modified principles:
+  - III. Minimal Quality Gates -> III. Tested Quality Gates
+- Added sections:
+  - None
+- Removed sections:
+  - None
+- Templates requiring updates:
+  - UPDATED: .specify/templates/plan-template.md
+  - NO CHANGE: .specify/templates/spec-template.md
+  - UPDATED: .specify/templates/tasks-template.md
+  - NO CHANGE: .specify/templates/constitution-template.md
+- Follow-up TODOs:
+  - None
+-->
+# HWI Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Vue 3 Frontend Only
+All application UI MUST be implemented with Vue 3. Framework changes or mixed UI frameworks are not allowed unless the constitution is amended.
+Rationale: A single frontend framework keeps onboarding and maintenance minimal.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Static Delivery Only
+The app MUST build to static assets (HTML, CSS, JS) and run in a browser without a required backend runtime.
+Rationale: Static hosting lowers operational complexity and cost.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Tested Quality Gates
+Every new code change MUST include appropriate automated test cases for the changed behavior.
+All configured tests, type checks, lint checks, and builds MUST pass before implementation work is
+considered complete. If automated tests are not yet configured, the change MUST add or configure a
+fit-for-purpose test path before new feature code is accepted.
+Rationale: New behavior needs executable proof, and passing checks prevent regressions from
+accumulating silently.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Accessible and Responsive by Default
+New UI work MUST be keyboard reachable, include basic semantic markup, and remain usable on common mobile and desktop widths.
+Rationale: Baseline accessibility and responsiveness are core product quality requirements.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Keep It Small and Clear
+Implementations MUST prefer the simplest approach that satisfies current requirements; avoid speculative abstractions and unused dependencies.
+Rationale: Simplicity improves maintainability and speeds iteration.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technical Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Primary stack MUST be Vue 3 with modern tooling (Vite recommended).
+- The project MAY use Vue Router and Pinia only when required by feature scope.
+- The deployment target MUST support static site hosting.
+- Secrets MUST NOT be embedded in client code or committed configuration.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Feature work MUST start from a specification and mapped tasks before implementation.
+- Task lists for new code MUST include test implementation and test execution tasks.
+- Pull requests MUST include a brief note confirming constitution compliance.
+- Constitution compliance MUST be checked during planning and again before merge.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the source of truth for engineering standards in this repository.
+Amendments require: (1) documented change, (2) rationale, and (3) impact review on templates and workflows.
+Versioning policy follows semantic versioning for this document:
+- MAJOR: breaking governance changes or principle removals/redefinitions.
+- MINOR: new principle or materially expanded guidance.
+- PATCH: wording clarifications and non-semantic refinements.
+Compliance reviews are REQUIRED for all pull requests and planning artifacts.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2026-04-23 | **Last Amended**: 2026-04-23
